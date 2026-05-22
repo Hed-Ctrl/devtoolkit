@@ -1,5 +1,5 @@
 // src/components/ToolCard.tsx
-import Link from "next/link";
+import NextLink from "next/link";
 import { Braces, Binary, Link, Play, Code2, GitCompare, Key, FileText, Palette, Fingerprint, Clock, Code, Paintbrush, Type } from "lucide-react";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -21,7 +21,7 @@ export default function ToolCard({
   const Icon = iconMap[icon] || Code;
 
   return (
-    <Link
+    <NextLink
       href={`/tools/${slug}/`}
       className="block p-6 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-accent)] transition-all hover:-translate-y-0.5"
     >
@@ -32,6 +32,6 @@ export default function ToolCard({
         <h3 className="font-semibold text-[var(--color-text)]">{name}</h3>
       </div>
       <p className="text-sm text-[var(--color-text-secondary)]">{description}</p>
-    </Link>
+    </NextLink>
   );
 }
