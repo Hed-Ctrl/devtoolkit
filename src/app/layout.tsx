@@ -18,6 +18,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const ADSENSE_ID = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID;
+
 export const metadata: Metadata = {
   title: {
     default: "DevToolkit — Free Online Developer Tools",
@@ -34,6 +36,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {ADSENSE_ID && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_ID}`}
+            crossOrigin="anonymous"
+          />
+        )}
+      </head>
       <body className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}>
         <ThemeProvider>
           <div className="min-h-screen flex flex-col">

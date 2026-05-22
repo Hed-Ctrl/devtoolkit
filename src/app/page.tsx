@@ -1,6 +1,8 @@
 // src/app/page.tsx
+import Link from "next/link";
 import ToolCard from "@/components/ToolCard";
 import { tools, categories } from "@/data/tools";
+import { articles } from "@/data/blog";
 
 export default function Home() {
   const featured = tools.filter((t) => t.featured);
@@ -51,23 +53,36 @@ export default function Home() {
         );
       })}
 
-      {/* Recent Articles (placeholder — populated in Phase 3) */}
+      {/* Recent Articles */}
       <section className="max-w-6xl mx-auto px-4 pb-16">
-        <h2 className="text-2xl font-bold mb-6 text-[var(--color-text)]">Recent Articles</h2>
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl font-bold text-[var(--color-text)]">Recent Articles</h2>
+          <Link href="/blog/" className="text-sm text-[var(--color-accent)] hover:underline">
+            View all →
+          </Link>
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {["Getting Started with JSON", "Why Base64 Matters", "URL Encoding Explained"].map(
-            (title) => (
-              <div
-                key={title}
-                className="p-6 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]"
-              >
-                <h3 className="font-semibold mb-2 text-[var(--color-text)]">{title}</h3>
-                <p className="text-sm text-[var(--color-text-secondary)]">
-                  Coming soon — in-depth tutorial with examples and embedded tools.
-                </p>
+          {articles.slice(0, 3).map((article) => (
+            <Link
+              key={article.slug}
+              href={`/blog/${article.slug}/`}
+              className="block p-6 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-accent)] transition-all hover:-translate-y-0.5"
+            >
+              <span className="inline-block px-2 py-0.5 text-xs rounded-full bg-[var(--color-accent)]/10 text-[var(--color-accent)] mb-3">
+                {article.category}
+              </span>
+              <h3 className="font-semibold mb-2 text-[var(--color-text)] leading-snug">
+                {article.title}
+              </h3>
+              <p className="text-sm text-[var(--color-text-secondary)] line-clamp-2 mb-3">
+                {article.description}
+              </p>
+              <div className="flex items-center gap-2 text-xs text-[var(--color-text-secondary)]">
+                <time dateTime={article.date}>{article.date}</time>
+                <span>{article.readingTime}</span>
               </div>
-            )
-          )}
+            </Link>
+          ))}
         </div>
       </section>
     </div>
