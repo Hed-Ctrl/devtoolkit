@@ -65,6 +65,33 @@ export const articles: BlogMeta[] = [
     category: "Programming Fundamentals",
     tags: ["uuid", "database", "identifiers", "distributed-systems"],
   },
+  {
+    slug: "how-m3u8-streaming-works",
+    title: "How M3U8 Streaming Works: A Developer's Guide to HLS",
+    description: "Understand the M3U8 format, how HLS streaming delivers video over HTTP, and how to debug playback issues. From master playlists to TS segments — explained for developers.",
+    date: "2026-06-02",
+    readingTime: "10 min read",
+    category: "Tool Deep-Dive",
+    tags: ["m3u8", "hls", "streaming", "video"],
+  },
+  {
+    slug: "json-formatter-workflow",
+    title: "How a JSON Formatter Saves Hours of Debugging Time",
+    description: "Format, validate, and debug JSON faster. Learn why pretty-printing matters, how tree view works, and common JSON errors that waste developer time — and how to fix them in seconds.",
+    date: "2026-06-12",
+    readingTime: "7 min read",
+    category: "Tool Deep-Dive",
+    tags: ["json", "formatting", "debugging", "productivity"],
+  },
+  {
+    slug: "url-encoding-guide",
+    title: "URL Encoding Explained: Why Your URLs Break and How to Fix Them",
+    description: "A complete guide to percent-encoding: what gets encoded and why, common pitfalls with query strings and paths, and how to handle international characters, spaces, and special symbols in URLs.",
+    date: "2026-06-18",
+    readingTime: "8 min read",
+    category: "Programming Fundamentals",
+    tags: ["url", "encoding", "web-standards", "http"],
+  },
 ];
 
 export function getArticle(slug: string): BlogMeta | undefined {
