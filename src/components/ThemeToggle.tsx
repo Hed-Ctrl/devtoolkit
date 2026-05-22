@@ -11,6 +11,7 @@ export default function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label="Toggle theme"
+      aria-pressed={theme === "dark"}
       className="p-2 rounded-md hover:bg-[var(--color-surface)] transition-colors"
     >
       {theme === "dark" ? (
