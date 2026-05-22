@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://devtoolkit.pro/sitemap.xml
+
+# Google AdSense crawler
+User-agent: Mediapartners-Google
+Allow: /
